@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { Calendar, MessageSquare, Phone, Mail } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
+import SocialLinks from './SocialLinks'
 import { CONTACT_CONFIG, getCallHref, getSmsConsultHref } from '@/config/contact'
 
 export default function SmartBooking() {
@@ -62,6 +63,11 @@ export default function SmartBooking() {
                 <Mail className="h-4 w-4" />
                 Email
               </a>
+            </div>
+
+            <div className="mt-6">
+              <p className="mb-3 text-sm text-ink-soft">Follow us</p>
+              <SocialLinks className="justify-center" />
             </div>
           </div>
         </motion.div>

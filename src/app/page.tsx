@@ -12,6 +12,7 @@ import BookCallButton from '@/components/BookCallButton'
 import SlideNav from '@/components/SlideNav'
 import { ALL_PRODUCTS } from '@/config/products'
 import { POSITIONING } from '@/config/positioning'
+import { SOCIAL_LINKS } from '@/config/social'
 
 export default function Home() {
   const structuredData = {
@@ -32,10 +33,7 @@ export default function Home() {
       contactType: 'customer service',
       availableLanguage: 'English',
     },
-    sameAs: [
-      'https://linkedin.com/company/ai-transformation-llc',
-      'https://twitter.com/aitransformation',
-    ],
+    sameAs: SOCIAL_LINKS.map((profile) => profile.href),
     serviceArea: {
       '@type': 'Country',
       name: 'United States',

@@ -1,8 +1,9 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Phone, Linkedin, MessageSquare } from 'lucide-react'
+import { Mail, Phone, MessageSquare } from 'lucide-react'
 import BrandLogo from './BrandLogo'
+import SocialLinks from './SocialLinks'
 import { CONTACT_CONFIG, getCallHref, getSmsConsultHref } from '@/config/contact'
 import { POSITIONING } from '@/config/positioning'
 import CalendlyButton from './CalendlyButton'
@@ -53,16 +54,7 @@ export default function Footer() {
                 Call
               </a>
             </div>
-            <div>
-              <a
-                href="https://www.linkedin.com/company/ai-transformations/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--line)] text-ink-soft transition-all hover:border-signal hover:text-signal"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </div>
+            <SocialLinks />
           </motion.div>
 
           <motion.div
