@@ -1,6 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion } from 'framer-motion'
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import ScrollSlide from './ScrollSlide'
 import { LogoMark } from './BrandLogo'
@@ -22,13 +23,14 @@ export default function Hero() {
 
   return (
     <ScrollSlide id="home" glow="none" className="pt-20">
-      <div className="relative mx-auto flex max-w-5xl flex-col items-start px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8">
         <div aria-hidden className="mesh absolute inset-0 -z-10" />
         <div
           aria-hidden
           className="grid-fade pointer-events-none absolute inset-0 -z-10 opacity-70"
         />
 
+        <div className="relative flex flex-col items-start">
         <motion.div {...rise(0.05)} className="relative z-10 mb-5 flex items-center gap-3.5">
           <LogoMark className="h-12 w-12 sm:h-14 sm:w-14" />
           <span className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
@@ -45,7 +47,7 @@ export default function Hero() {
 
         <motion.h1
           {...rise(0.12)}
-          className="font-display relative z-10 max-w-4xl text-[clamp(2.4rem,7vw,4.75rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink"
+          className="font-display relative z-10 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink"
         >
           {POSITIONING.headline}
         </motion.h1>
@@ -79,6 +81,16 @@ export default function Hero() {
             Send a text
           </a>
         </motion.div>
+        </div>
+        <motion.figure {...rise(0.3)} className="relative z-10">
+          <div className="theme-preview-frame">
+            <Image src="/images/construction/demo-roof.webp" alt="A sample house being edited in 3D in AIT Plans" width={1519} height={839} priority className="h-auto w-full" />
+          </div>
+          <figcaption className="mt-3 text-sm text-ink-soft">
+            Built by us: AIT Plans, our design and budgeting app for builders.{' '}
+            <a href="#construction" className="font-semibold text-signal">See the construction suite</a>
+          </figcaption>
+        </motion.figure>
       </div>
     </ScrollSlide>
   )
