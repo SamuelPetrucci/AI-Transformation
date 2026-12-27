@@ -4,7 +4,8 @@ import AutomationShowcase from '@/components/AutomationShowcase'
 import HowItWorks from '@/components/HowItWorks'
 import ProductsCatalog from '@/components/ProductsCatalog'
 import Pricing from '@/components/Pricing'
-import SocialAdsPackage from '@/components/SocialAdsPackage'
+import ContentEngine from '@/components/ContentEngine'
+import LeadData from '@/components/LeadData'
 import SmartBooking from '@/components/SmartBooking'
 import Footer from '@/components/Footer'
 import ConstructionSuite from '@/components/ConstructionSuite'
@@ -71,9 +72,10 @@ export default function Home() {
         <ForwardDeployed />
         <ConstructionSuite />
         <Work />
+        <LeadData />
         <ProductsCatalog />
         <AutomationShowcase />
-        <SocialAdsPackage />
+        <ContentEngine />
         <HowItWorks />
         <Pricing />
         <SmartBooking />
