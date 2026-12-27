@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowUpRight, ShieldCheck, UserPlus, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 const sites = [
   {
@@ -16,18 +16,36 @@ const sites = [
   },
 ]
 
-const systems: { name: string; client: string; text: string; icon: LucideIcon }[] = [
+const tools = [
   {
-    name: 'Lead capture system',
-    client: 'True North Design & Build',
-    text: 'Website contact and quote forms feed a password-protected leads CRM, so requests are tracked from first contact.',
-    icon: UserPlus,
+    name: 'AIT Ops Hub: daily overview',
+    client: 'AI Transformation',
+    text: 'Our own operations dashboard: leads, follow-ups due, clients and content waiting for approval.',
+    image: '/images/work/ops-overview.jpg',
   },
   {
-    name: 'Insurance broker tracking system',
+    name: 'AIT Ops Hub: CRM',
+    client: 'AI Transformation',
+    text: 'Pipeline stages, lead scores and follow-up dates in one filterable list.',
+    image: '/images/work/ops-crm.jpg',
+  },
+  {
+    name: 'Lead dashboard',
+    client: 'True North Design & Build',
+    text: 'Website quote requests arrive with project, budget and location, ready to work.',
+    image: '/images/work/leads.jpg',
+  },
+  {
+    name: 'Broker tracking: dashboard',
     client: 'Health insurance brokerage',
-    text: 'Brokers submit and follow applications, admins manage them in one place, and a daily email summarizes new submissions.',
-    icon: ShieldCheck,
+    text: 'Every application counted by stage, with a shared calendar for the team.',
+    image: '/images/work/ats-dashboard.jpg',
+  },
+  {
+    name: 'Broker tracking: applications',
+    client: 'Health insurance brokerage',
+    text: 'Admins search, filter and update the status of each application from one list.',
+    image: '/images/work/ats-applications.jpg',
   },
 ]
 
@@ -70,15 +88,34 @@ export default function Work() {
           ))}
         </ul>
 
-        <ul className="mt-6 grid gap-6 md:grid-cols-2">
-          {systems.map(({ name, client, text, icon: Icon }) => (
-            <li key={name} className="glass-panel rounded-3xl p-6">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-signal/15 text-signal">
-                <Icon aria-hidden="true" className="h-5 w-5" />
+        <h3 className="font-display mt-16 text-2xl font-semibold text-ink">CRM and dashboard tools</h3>
+        <p className="mt-2 text-sm text-ink-soft">
+          Screenshots of working software, filled with sample data. No real customer information is shown.
+        </p>
+        <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool) => (
+            <li key={tool.name} className="glass-panel overflow-hidden rounded-3xl">
+              <a
+                href={tool.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View the ${tool.name} screenshot full size (opens in a new tab)`}
+                className="block border-b border-[var(--line)]"
+              >
+                <Image
+                  src={tool.image}
+                  alt={`${tool.name}, shown with sample data`}
+                  width={1280}
+                  height={800}
+                  sizes="(min-width: 1024px) 370px, (min-width: 768px) 560px, 100vw"
+                  className="h-auto w-full"
+                />
+              </a>
+              <div className="p-5">
+                <h4 className="font-display text-lg font-semibold text-ink">{tool.name}</h4>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-signal">{tool.client}</p>
+                <p className="mt-2 text-sm text-ink-soft">{tool.text}</p>
               </div>
-              <h3 className="font-display text-xl font-semibold text-ink">{name}</h3>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-signal">{client}</p>
-              <p className="mt-3 text-sm text-ink-soft">{text}</p>
             </li>
           ))}
         </ul>
