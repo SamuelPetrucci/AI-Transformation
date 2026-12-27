@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import ScrollSlide from './ScrollSlide'
-import { LogoMark } from './BrandLogo'
 import { TypeLine } from './TypeLine'
 import { POSITIONING } from '@/config/positioning'
 import { getSmsConsultHref } from '@/config/contact'
@@ -31,13 +30,6 @@ export default function Hero() {
         />
 
         <div className="relative flex flex-col items-start">
-        <motion.div {...rise(0.05)} className="relative z-10 mb-5 flex items-center gap-3.5">
-          <LogoMark className="h-12 w-12 sm:h-14 sm:w-14" />
-          <span className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-3xl">
-            {POSITIONING.shortName}
-          </span>
-        </motion.div>
-
         <motion.p
           {...rise(0.08)}
           className="relative z-10 mb-5 max-w-2xl text-sm font-medium leading-snug tracking-wide text-signal sm:text-base"
@@ -47,7 +39,7 @@ export default function Hero() {
 
         <motion.h1
           {...rise(0.12)}
-          className="font-display relative z-10 max-w-4xl text-[clamp(2.4rem,5.5vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink"
+          className="font-display relative z-10 max-w-4xl text-[clamp(2.3rem,4.6vw,3.6rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-ink"
         >
           {POSITIONING.headline}
         </motion.h1>
@@ -68,7 +60,7 @@ export default function Hero() {
 
         <motion.div
           {...rise(0.38)}
-          className="relative z-10 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+          className="relative z-10 mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center [&>*]:whitespace-nowrap"
         >
           <CalendlyButton className="btn-primary">
             Book Free Consultation

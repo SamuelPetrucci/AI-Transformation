@@ -73,8 +73,7 @@ export default function ConstructionSuite() {
                 </li>
               ))}
             </ul>
-            <Image src="/images/construction/demo-framing.webp" alt="3D framing view of a sample house in AIT Plans" width={1519} height={839} className="mt-6 h-auto w-full rounded-xl" />
-            <p className="mt-6 text-sm opacity-80">Quoted to your crew size and workflow.</p>
+            <p className="mt-auto pt-8 text-sm opacity-80">Quoted to your crew size and workflow.</p>
             <CalendlyButton className="cta-pill mt-4 self-start">
               Book a builder walkthrough
               <ArrowUpRight className="h-4 w-4" />
