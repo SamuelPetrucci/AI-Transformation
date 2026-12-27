@@ -6,6 +6,7 @@ import ProductsCatalog from '@/components/ProductsCatalog'
 import Pricing from '@/components/Pricing'
 import ContentEngine from '@/components/ContentEngine'
 import LeadData from '@/components/LeadData'
+import VoiceReceptionist from '@/components/VoiceReceptionist'
 import SmartBooking from '@/components/SmartBooking'
 import Footer from '@/components/Footer'
 import ConstructionSuite from '@/components/ConstructionSuite'
@@ -73,6 +74,7 @@ export default function Home() {
         <ConstructionSuite />
         <Work />
         <LeadData />
+        <VoiceReceptionist />
         <ProductsCatalog />
         <AutomationShowcase />
         <ContentEngine />
