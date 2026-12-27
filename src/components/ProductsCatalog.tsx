@@ -31,7 +31,7 @@ export default function ProductsCatalog() {
   }
 
   const scrollToEngine = () => {
-    document.getElementById('social-ads')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    window.location.href = '/growth#social-ads'
   }
 
   return (
@@ -46,14 +46,14 @@ export default function ProductsCatalog() {
           >
             Product offers
           </motion.p>
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl"
           >
             Four outcomes. Six product lines.
-          </motion.h2>
+          </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}

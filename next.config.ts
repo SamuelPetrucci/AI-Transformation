@@ -66,8 +66,13 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/agents',
-        destination: '/#social-ads',
-        permanent: true,
+        destination: '/growth#social-ads',
+        permanent: false,
+      },
+      {
+        source: '/services',
+        destination: '/pricing',
+        permanent: false,
       },
     ]
   },

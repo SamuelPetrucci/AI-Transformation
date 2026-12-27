@@ -66,8 +66,8 @@ export default function Hero() {
             Book Free Consultation
             <ArrowUpRight className="h-4 w-4" />
           </CalendlyButton>
-          <a href="#products" className="btn-ghost">
-            See products
+          <a href="#offers" className="btn-ghost">
+            See what we build
           </a>
           <a href={getSmsConsultHref()} className="btn-ghost">
             Send a text
@@ -80,7 +80,7 @@ export default function Hero() {
           </div>
           <figcaption className="mt-3 text-sm text-ink-soft">
             A sample home rendered in AIT Plans, our design and budgeting app for builders.{' '}
-            <a href="#construction" className="font-semibold text-signal">See the construction suite</a>
+            <a href="/construction" className="font-semibold text-signal">See the construction suite</a>
           </figcaption>
         </motion.figure>
       </div>

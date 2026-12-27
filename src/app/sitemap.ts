@@ -18,12 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1,
     },
-    {
-      url: `${site}/services`,
+    ...['receptionist', 'construction', 'growth', 'work', 'pricing'].map((path) => ({
+      url: `${site}/${path}`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.9,
-    },
+    })),
     {
       url: `${site}/industries`,
       lastModified: new Date(),

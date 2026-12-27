@@ -42,9 +42,9 @@ export default function Work() {
     <section id="work" className="relative py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="overline mb-4">Portfolio</p>
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
           Recent work
-        </h2>
+        </h1>
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2">
           {sites.map((site) => (

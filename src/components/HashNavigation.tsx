@@ -3,6 +3,19 @@
 import { useEffect } from 'react'
 import { openCalendlyPopup } from '@/lib/calendly-popup'
 
+/** Sections that used to live on the homepage, so shared links keep working. */
+const moved: Record<string, string> = {
+  voice: '/receptionist',
+  construction: '/construction',
+  'lead-data': '/growth#lead-data',
+  'social-ads': '/growth#social-ads',
+  work: '/work',
+  demos: '/work#demos',
+  products: '/pricing',
+  pricing: '/pricing#pricing',
+  'how-it-works': '/pricing#how-it-works',
+}
+
 export default function HashNavigation() {
   useEffect(() => {
     const handleHashNavigation = () => {
@@ -18,6 +31,10 @@ export default function HashNavigation() {
       }
 
       const element = document.getElementById(hash)
+      if (!element && window.location.pathname === '/' && moved[hash]) {
+        window.location.replace(moved[hash])
+        return
+      }
       if (element) {
         window.setTimeout(() => {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' })

@@ -16,9 +16,9 @@ export default function VoiceReceptionist() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div>
           <p className="overline mb-4">AI agents · live demo</p>
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Stop losing jobs to missed calls.
-          </h2>
+          </h1>
           <p className="mt-4 text-ink-soft">
             We set up a voice agent for your business and a dashboard that shows every call. Meet Riley, ours.
           </p>

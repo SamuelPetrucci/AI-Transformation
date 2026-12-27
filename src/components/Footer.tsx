@@ -9,12 +9,12 @@ import { POSITIONING } from '@/config/positioning'
 import CalendlyButton from './CalendlyButton'
 
 const exploreLinks = [
-  { label: 'Products', href: '/#products' },
-  { label: 'Concept Demos', href: '/#demos' },
-  { label: 'Process', href: '/#how-it-works' },
-  { label: 'Pricing', href: '/#pricing' },
+  { label: 'AI receptionist', href: '/receptionist' },
+  { label: 'Construction', href: '/construction' },
+  { label: 'Growth', href: '/growth' },
+  { label: 'Work', href: '/work' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Services', href: '/services' },
   { label: 'Industries', href: '/industries' },
 ]
 

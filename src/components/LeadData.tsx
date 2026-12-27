@@ -19,9 +19,9 @@ export default function LeadData() {
     <section id="lead-data" className="relative py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="overline mb-4">Lead search and data collection</p>
-        <h2 className="font-display max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h1 className="font-display max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           Let AI do the digging.
-        </h2>
+        </h1>
         <p className="mt-4 max-w-2xl text-ink-soft">
           We build agents that research prospects and collect the information your team would otherwise
           gather by hand.

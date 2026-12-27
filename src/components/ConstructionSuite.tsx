@@ -28,9 +28,9 @@ export default function ConstructionSuite() {
     <section id="construction" className="relative py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="overline mb-4">For builders and remodelers</p>
-        <h2 className="font-display max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+        <h1 className="font-display max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
           From first sketch to signed timesheet.
-        </h2>
+        </h1>
 
         <PlansShowcase />
 
