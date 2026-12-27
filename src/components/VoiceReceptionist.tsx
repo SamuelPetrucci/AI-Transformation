@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { ArrowUpRight, ClipboardList, PhoneCall, PhoneForwarded } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
+import RileyDemo from './RileyDemo'
 
 const features = [
   { icon: PhoneCall, title: 'Answers in your words', text: 'Your greeting, hours and the questions you want every caller asked.' },
@@ -33,6 +34,7 @@ export default function VoiceReceptionist() {
               </li>
             ))}
           </ul>
+          <RileyDemo />
           <CalendlyButton className="cta-pill mt-8">
             Set up my receptionist
             <ArrowUpRight className="h-4 w-4" />
