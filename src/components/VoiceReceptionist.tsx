@@ -6,8 +6,8 @@ import AgentFlow from './AgentFlow'
 
 const features = [
   { icon: PhoneCall, title: 'Answers in your words', text: 'Your greeting, hours and the questions you want every caller asked.' },
-  { icon: PhoneForwarded, title: 'Passes on urgent calls', text: 'Set a number for the calls that cannot wait.' },
-  { icon: ClipboardList, title: 'Logs every lead', text: 'Name, number, reason and outcome land in your dashboard.' },
+  { icon: PhoneForwarded, title: 'Escalates what it cannot solve', text: 'The details go to your team for follow-up.' },
+  { icon: ClipboardList, title: 'Logs every lead', text: 'Caller details, outcome and transcript land in your dashboard.' },
 ]
 
 export default function VoiceReceptionist() {
@@ -20,7 +20,7 @@ export default function VoiceReceptionist() {
             Stop losing jobs to missed calls.
           </h2>
           <p className="mt-4 text-ink-soft">
-            We set up a voice agent for your business and give you a dashboard to run it. Meet Riley, ours.
+            We set up a voice agent for your business and a dashboard that shows every call. Meet Riley, ours.
           </p>
           <ul className="mt-6 grid gap-4">
             {features.map(({ icon: Icon, title, text }) => (
@@ -60,7 +60,7 @@ export default function VoiceReceptionist() {
           >
             <Image
               src="/images/work/receptionist.jpg"
-              alt="Voice receptionist dashboard with setup fields and a call log, shown with sample data"
+              alt="Voice receptionist dashboard with call totals and recent calls, shown with sample data"
               width={1280}
               height={800}
               sizes="(min-width: 1024px) 560px, 100vw"
