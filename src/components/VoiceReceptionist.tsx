@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { ArrowUpRight, ClipboardList, PhoneCall, PhoneForwarded } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
 import RileyDemo from './RileyDemo'
+import AgentFlow from './AgentFlow'
 
 const features = [
   { icon: PhoneCall, title: 'Answers in your words', text: 'Your greeting, hours and the questions you want every caller asked.' },
@@ -14,12 +15,12 @@ export default function VoiceReceptionist() {
     <section id="voice" className="relative py-20">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div>
-          <p className="overline mb-4">AI voice receptionist</p>
+          <p className="overline mb-4">AI agents · live demo</p>
           <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Stop losing jobs to missed calls.
           </h2>
           <p className="mt-4 text-ink-soft">
-            We set up a voice agent for your business and give you a dashboard to run it.
+            We set up a voice agent for your business and give you a dashboard to run it. Meet Riley, ours.
           </p>
           <ul className="mt-6 grid gap-4">
             {features.map(({ icon: Icon, title, text }) => (
@@ -34,6 +35,15 @@ export default function VoiceReceptionist() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 rounded-2xl border border-signal/30 bg-signal/5 p-5">
+            <h3 className="font-display text-lg font-semibold text-ink">Call our agent now</h3>
+            <p className="mt-1 text-sm text-ink-soft">Ask Riley about our services, or book a discovery call.</p>
+            <a href="tel:+18603398543" className="cta-pill mt-4">
+              <PhoneCall aria-hidden="true" className="h-4 w-4" />
+              (860) 339-8543
+            </a>
+            <p className="mt-3 text-xs text-ink-soft">You are talking to an AI. Calls are recorded and bookings are real.</p>
+          </div>
           <RileyDemo />
           <CalendlyButton className="cta-pill mt-8">
             Set up my receptionist
@@ -59,6 +69,9 @@ export default function VoiceReceptionist() {
           </a>
           <figcaption className="mt-2 text-sm text-ink-soft">Receptionist dashboard, shown with sample data.</figcaption>
         </figure>
+      </div>
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <AgentFlow />
       </div>
     </section>
   )
