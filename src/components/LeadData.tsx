@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowUpRight, Database, ListChecks, MessageSquare, Search } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
 
@@ -6,6 +7,11 @@ const abilities = [
   { icon: Database, title: 'Gather and organize data', text: 'Pull public details, form submissions and your own records into one clean list.' },
   { icon: ListChecks, title: 'Score and prioritize', text: 'Rank who to contact first and why, so your time goes to the best fits.' },
   { icon: MessageSquare, title: 'Follow up', text: 'Draft outreach, set reminders and plan visits. You approve what gets sent.' },
+]
+
+const maps = [
+  { name: 'Leads on a map, colored by pipeline stage', image: '/images/work/sales-map.jpg' },
+  { name: 'A day of sales visits planned as a route', image: '/images/work/day-route.jpg' },
 ]
 
 export default function LeadData() {
@@ -30,6 +36,29 @@ export default function LeadData() {
                 <h3 className="font-display text-lg font-semibold text-ink">{title}</h3>
                 <p className="mt-1 text-sm text-ink-soft">{text}</p>
               </div>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          {maps.map((map) => (
+            <li key={map.image}>
+              <a
+                href={map.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View full size: ${map.name} (opens in a new tab)`}
+                className="theme-preview-frame block"
+              >
+                <Image
+                  src={map.image}
+                  alt={`${map.name}, shown with sample data`}
+                  width={1280}
+                  height={800}
+                  sizes="(min-width: 768px) 560px, 100vw"
+                  className="h-auto w-full"
+                />
+              </a>
+              <p className="mt-2 text-sm text-ink-soft">{map.name}. Sample data.</p>
             </li>
           ))}
         </ul>
