@@ -9,6 +9,7 @@ import SmartBooking from '@/components/SmartBooking'
 import Footer from '@/components/Footer'
 import ConstructionSuite from '@/components/ConstructionSuite'
 import Work from '@/components/Work'
+import ForwardDeployed from '@/components/ForwardDeployed'
 import HashNavigation from '@/components/HashNavigation'
 import BookCallButton from '@/components/BookCallButton'
 import SlideNav from '@/components/SlideNav'
@@ -67,6 +68,7 @@ export default function Home() {
         <Header />
         <SlideNav />
         <Hero />
+        <ForwardDeployed />
         <ConstructionSuite />
         <Work />
         <ProductsCatalog />
