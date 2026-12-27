@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { ArrowUpRight, CalendarDays, Check, ClipboardCheck, Users } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
+import PlansShowcase from './PlansShowcase'
 
 const plans = [
   { name: 'Builder', price: 99, detail: '1 studio user · 3 drawing sets, 2 walkthroughs, 18 stills' },
@@ -31,7 +32,9 @@ export default function ConstructionSuite() {
           From first sketch to signed timesheet.
         </h2>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <PlansShowcase />
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <article className="glass-panel rounded-3xl p-6 sm:p-8">
             <h3 className="font-display text-2xl font-semibold text-ink">AIT Plans</h3>
             <p className="mt-2 text-ink-soft">Show clients the house, and what it costs, before you build it.</p>

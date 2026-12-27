@@ -76,10 +76,10 @@ export default function Hero() {
         </div>
         <motion.figure {...rise(0.3)} className="relative z-10">
           <div className="theme-preview-frame">
-            <Image src="/images/construction/demo-roof.webp" alt="A sample house being edited in 3D in AIT Plans" width={1519} height={839} priority className="h-auto w-full" />
+            <Image src="/images/construction/home-exterior.webp" alt="Photoreal render of a sample shingle-style home designed in AIT Plans" width={1600} height={900} priority className="h-auto w-full" />
           </div>
           <figcaption className="mt-3 text-sm text-ink-soft">
-            Built by us: AIT Plans, our design and budgeting app for builders.{' '}
+            A sample home rendered in AIT Plans, our design and budgeting app for builders.{' '}
             <a href="#construction" className="font-semibold text-signal">See the construction suite</a>
           </figcaption>
         </motion.figure>
