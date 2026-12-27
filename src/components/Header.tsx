@@ -8,6 +8,7 @@ import { openCalendlyPopup } from '@/lib/calendly-popup'
 
 /** Top bar: homepage story first, then secondary pages, then Book CTA. Logo = Home. */
 const navItems = [
+  { id: 'work', name: 'Work', sectionId: 'work' as string | null, href: null as string | null },
   { id: 'construction', name: 'Construction', sectionId: 'construction' as string | null, href: null as string | null },
   { id: 'products', name: 'Products', sectionId: 'products' as string | null, href: null as string | null },
   { id: 'demos', name: 'Concept Demos', sectionId: 'demos', href: null },
@@ -142,11 +143,11 @@ export default function Header() {
             <BrandLogo
               markClassName="h-9 w-9"
               wordmark="AI Transformation"
-              className="[&>span:last-child]:text-lg sm:[&>span:last-child]:text-xl"
+              className="[&>span:last-child]:whitespace-nowrap [&>span:last-child]:text-lg sm:[&>span:last-child]:text-xl"
             />
           </button>
 
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center whitespace-nowrap xl:flex">
             {navItems
               .filter((item) => item.id !== 'booking')
               .map((item) => (
@@ -154,7 +155,7 @@ export default function Header() {
                   key={item.id}
                   type="button"
                   onClick={() => scrollToSection(item.sectionId, item.href, 'calendly' in item && item.calendly)}
-                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-300 ${
+                  className={`rounded-full px-2.5 py-2 text-sm font-medium transition-all duration-300 ${
                     activeSection === item.id
                       ? 'bg-signal/10 text-ink'
                       : 'text-ink-soft hover:bg-white/50 hover:text-ink'
@@ -171,7 +172,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-ink-soft transition-colors hover:text-ink lg:hidden"
+            className="text-ink-soft transition-colors hover:text-ink xl:hidden"
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -179,7 +180,7 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="glass-panel mb-4 rounded-2xl p-2 lg:hidden">
+          <div className="glass-panel mb-4 rounded-2xl p-2 xl:hidden">
             {navItems.map((item) => (
               <button
                 key={item.id}

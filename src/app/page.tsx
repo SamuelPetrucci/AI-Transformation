@@ -8,6 +8,7 @@ import SocialAdsPackage from '@/components/SocialAdsPackage'
 import SmartBooking from '@/components/SmartBooking'
 import Footer from '@/components/Footer'
 import ConstructionSuite from '@/components/ConstructionSuite'
+import Work from '@/components/Work'
 import HashNavigation from '@/components/HashNavigation'
 import BookCallButton from '@/components/BookCallButton'
 import SlideNav from '@/components/SlideNav'
@@ -67,6 +68,7 @@ export default function Home() {
         <SlideNav />
         <Hero />
         <ConstructionSuite />
+        <Work />
         <ProductsCatalog />
         <AutomationShowcase />
         <SocialAdsPackage />
