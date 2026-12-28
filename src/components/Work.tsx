@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import AppDemos from './AppDemos'
 import { ArrowUpRight } from 'lucide-react'
 
 const sites = [
@@ -14,26 +15,10 @@ const sites = [
     href: 'https://www.tormberglandscapes.com/',
     image: '/images/work/tormberg.jpg',
   },
-]
-
-const tools = [
   {
-    name: 'AIT Ops Hub',
-    client: 'AI Transformation',
-    text: 'Our own CRM and operations dashboard: leads, follow-ups due, clients and content to approve.',
-    image: '/images/work/ops-overview.jpg',
-  },
-  {
-    name: 'Lead dashboard',
-    client: 'True North Design & Build',
-    text: 'Website quote requests arrive with project, budget and location, ready to work.',
-    image: '/images/work/leads.jpg',
-  },
-  {
-    name: 'Broker tracking',
-    client: 'Health insurance brokerage',
-    text: 'Admins search, filter and update the status of each application from one list.',
-    image: '/images/work/ats-applications.jpg',
+    name: 'C&M Homes',
+    text: 'Website for a Hampton Roads, VA remodeling contractor, with a project gallery filtered by room.',
+    image: '/images/work/cm-homes.jpg',
   },
 ]
 
@@ -46,67 +31,47 @@ export default function Work() {
           Recent work
         </h1>
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
-          {sites.map((site) => (
-            <li key={site.name}>
-              <a
-                href={site.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit the ${site.name} website (opens in a new tab)`}
-                className="glass-panel group block h-full overflow-hidden rounded-3xl transition-colors hover:border-signal/40"
-              >
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {sites.map((site) => {
+            const card = (
+              <>
                 <Image
                   src={site.image}
-                  alt={`Homepage of the ${site.name} website`}
+                  alt={`${site.name} website`}
                   width={1280}
                   height={800}
-                  sizes="(min-width: 768px) 560px, 100vw"
+                  sizes="(min-width: 1024px) 370px, (min-width: 768px) 560px, 100vw"
                   className="h-auto w-full border-b border-[var(--line)]"
                 />
                 <div className="p-6">
                   <h3 className="font-display flex items-center gap-2 text-xl font-semibold text-ink">
                     {site.name}
-                    <ArrowUpRight aria-hidden="true" className="h-5 w-5 text-signal" />
+                    {site.href && <ArrowUpRight aria-hidden="true" className="h-5 w-5 text-signal" />}
                   </h3>
                   <p className="mt-2 text-sm text-ink-soft">{site.text}</p>
                 </div>
-              </a>
-            </li>
-          ))}
+              </>
+            )
+            const cardClass = 'glass-panel block h-full overflow-hidden rounded-3xl'
+            return (
+              <li key={site.name}>
+                {site.href ? (
+                  <a href={site.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${site.name} website (opens in a new tab)`} className={`${cardClass} transition-colors hover:border-signal/40`}>
+                    {card}
+                  </a>
+                ) : (
+                  <div className={cardClass}>{card}</div>
+                )}
+              </li>
+            )
+          })}
         </ul>
 
-        <h3 className="font-display mt-16 text-2xl font-semibold text-ink">CRM and dashboard tools</h3>
+        <h2 className="font-display mt-16 text-2xl font-semibold text-ink">Apps, and how they work</h2>
         <p className="mt-2 text-sm text-ink-soft">
           Screenshots of working software, filled with sample data. No real customer information is shown.
         </p>
-        <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <li key={tool.name} className="glass-panel overflow-hidden rounded-3xl">
-              <a
-                href={tool.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View the ${tool.name} screenshot full size (opens in a new tab)`}
-                className="block border-b border-[var(--line)]"
-              >
-                <Image
-                  src={tool.image}
-                  alt={`${tool.name}, shown with sample data`}
-                  width={1280}
-                  height={800}
-                  sizes="(min-width: 1024px) 370px, (min-width: 768px) 560px, 100vw"
-                  className="h-auto w-full"
-                />
-              </a>
-              <div className="p-5">
-                <h4 className="font-display text-lg font-semibold text-ink">{tool.name}</h4>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-signal">{tool.client}</p>
-                <p className="mt-2 text-sm text-ink-soft">{tool.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <AppDemos />
       </div>
     </section>
   )
