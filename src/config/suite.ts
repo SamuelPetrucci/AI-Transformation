@@ -38,7 +38,7 @@ export const SUITE: SuiteProduct[] = [
       { title: 'Your own workspace', text: 'Your company name and logo. Other builders cannot see your data.' },
     ],
     price: 'Included with every AIT Plans founder tier.',
-    link: { href: 'https://crew-hub-delta.vercel.app', label: 'Visit AIT Crew Hub' },
+    link: { href: 'https://crew.aitransformationllc.com', label: 'Visit AIT Crew Hub' },
   },
   {
     slug: 'customer-management',
