@@ -11,7 +11,7 @@ const moved: Record<string, string> = {
   'social-ads': '/content#social-ads',
   work: '/work',
   demos: '/work#demos',
-  products: '/pricing',
+  products: '/products',
   pricing: '/pricing#pricing',
   'how-it-works': '/pricing#how-it-works',
 }

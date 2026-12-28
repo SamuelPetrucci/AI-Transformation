@@ -23,14 +23,15 @@ const sites = [
   },
 ]
 
-export default function Work() {
+export default function Work({ sitesOnly = false }: { sitesOnly?: boolean }) {
+  const Heading = sitesOnly ? 'h2' : 'h1'
   return (
     <section id="work" className="relative py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="overline mb-4">Portfolio</p>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-          Recent work
-        </h1>
+        <Heading className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+          {sitesOnly ? 'Websites we have built' : 'Recent work'}
+        </Heading>
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {sites.map((site) => {
@@ -68,11 +69,15 @@ export default function Work() {
           })}
         </ul>
 
-        <h2 className="font-display mt-16 text-2xl font-semibold text-ink">Apps, and how they work</h2>
-        <p className="mt-2 text-sm text-ink-soft">
-          Screenshots of working software, filled with sample data. No real customer information is shown.
-        </p>
-        <AppDemos />
+        {!sitesOnly && (
+          <>
+            <h2 className="font-display mt-16 text-2xl font-semibold text-ink">Apps, and how they work</h2>
+            <p className="mt-2 text-sm text-ink-soft">
+              Screenshots of working software, filled with sample data. No real customer information is shown.
+            </p>
+            <AppDemos />
+          </>
+        )}
       </div>
     </section>
   )

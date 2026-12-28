@@ -77,7 +77,7 @@ export default function ConstructionSuite() {
                 </li>
               ))}
             </ul>
-            <p className="mt-auto pt-8 text-sm opacity-80">Quoted to your crew size and workflow.</p>
+            <p className="mt-auto pt-8 text-sm opacity-80">AIT Crew Hub is included with every AIT Plans founder tier. CRM setup is quoted to your workflow.</p>
             <CalendlyButton className="cta-pill mt-4 self-start">
               Book a builder walkthrough
               <ArrowUpRight className="h-4 w-4" />

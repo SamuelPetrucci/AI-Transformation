@@ -69,11 +69,6 @@ const nextConfig: NextConfig = {
         destination: '/content',
         permanent: false,
       },
-      {
-        source: '/services',
-        destination: '/pricing',
-        permanent: false,
-      },
     ]
   },
 };

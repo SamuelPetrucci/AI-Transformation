@@ -12,6 +12,7 @@ const navItems = [
   { href: '/content', name: 'Content & Ads' },
   { href: '/growth', name: 'Leads & Data' },
   { href: '/construction', name: 'Construction' },
+  { href: '/products', name: 'Products' },
   { href: '/work', name: 'Work' },
   { href: '/pricing', name: 'Pricing' },
 ]
@@ -50,7 +51,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
             {navItems.map((item) => (
               <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className={linkClass(isActive(item.href))}>
                 {item.name}
@@ -62,7 +63,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-ink-soft transition-colors hover:text-ink lg:hidden"
+            className="text-ink-soft transition-colors hover:text-ink xl:hidden"
             aria-label="Toggle menu"
             aria-expanded={isMenuOpen}
           >
@@ -71,7 +72,7 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="glass-panel mb-4 rounded-2xl p-2 lg:hidden">
+          <div className="glass-panel mb-4 rounded-2xl p-2 xl:hidden">
             {navItems.map((item) => (
               <Link
                 key={item.href}
