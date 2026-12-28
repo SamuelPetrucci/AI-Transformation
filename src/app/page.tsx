@@ -62,10 +62,10 @@ export default function Home() {
       <main className="min-h-screen text-ink">
         <Header />
         <Hero />
+        <ForwardDeployed />
         <Offers />
         <DataAgents />
         <Proof />
-        <ForwardDeployed />
         <SmartBooking />
         <Footer />
       </main>

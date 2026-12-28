@@ -1,11 +1,19 @@
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
 
-const models = ['Claude', 'ChatGPT', 'Gemini', 'Grok']
+const problems = [
+  { problem: 'We miss calls and lose jobs', solution: 'An AI receptionist that answers, books and logs every lead.', href: '/receptionist' },
+  { problem: 'We need more customers', solution: 'Content shooting, a content engine and managed Google and social ads.', href: '/content' },
+  { problem: 'Our information is scattered', solution: 'Data agents, lead search and dashboards in one place.', href: '/growth' },
+  { problem: 'Jobs and crews are hard to run', solution: 'Design, cost planning, scheduling, timesheets and CRM for builders.', href: '/construction' },
+  { problem: 'Our software does not fit how we work', solution: 'Custom apps, websites and integrations that you own.', href: '/work' },
+  { problem: 'Our team needs help using it', solution: 'Training, maintenance and ongoing support.', href: '/pricing' },
+]
 
 const steps = [
   { title: 'Work alongside you', text: 'We learn how your business runs, with the people who do the work.' },
-  { title: 'Match the tools to the job', text: 'We compare AI models and software for each task instead of forcing one vendor.' },
+  { title: 'Match the tools to the job', text: 'We pick from Claude, ChatGPT, Gemini, Grok and other tools for each task, not just one vendor.' },
   { title: 'Build and hand over', text: 'We set up the stack, train your team and stay on to improve it.' },
 ]
 
@@ -18,15 +26,18 @@ export default function ForwardDeployed() {
             Forward deployed engineering
           </p>
           <h2 className="font-display mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            The right tech stack for your business, built with you.
+            We work inside your business and build what solves the problem.
           </h2>
           <p className="mt-4 max-w-2xl opacity-85">
-            We work across the major AI models and pick what fits your operation, your budget and your data.
+            Our engineers learn how you operate, find what is costing you time or money, then build, set up and support the fix. These are some of the problems we take on.
           </p>
-          <ul aria-label="AI models we work with" className="mt-6 flex flex-wrap gap-2">
-            {models.map((model) => (
-              <li key={model} className="rounded-full border border-paper/30 px-4 py-1.5 text-sm font-semibold">
-                {model}
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {problems.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="block h-full rounded-2xl border border-paper/25 p-5 transition-colors hover:bg-white/10">
+                  <h3 className="font-display text-lg font-semibold">“{item.problem}”</h3>
+                  <p className="mt-2 text-sm opacity-80">{item.solution}</p>
+                </Link>
               </li>
             ))}
           </ul>
