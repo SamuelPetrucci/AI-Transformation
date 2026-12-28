@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 
 const projects = [
   { name: 'True North Design & Build', text: 'Website with portfolio and quote requests.', image: '/images/work/true-north.jpg' },
-  { name: 'C&M Homes', text: 'Remodeling website with a project gallery.', image: '/images/work/cm-homes.jpg' },
+  { name: 'C&M Homes', text: 'Remodeling website with a project gallery and quote requests.', image: '/images/work/cm-homes.jpg' },
   { name: 'Broker tracking', text: 'Application tracking for a health insurance brokerage, shown with sample data.', image: '/images/work/ats-applications.jpg' },
   { name: 'AIT Ops Hub', text: 'Our own CRM and operations dashboard, shown with sample data.', image: '/images/work/ops-overview.jpg' },
 ]

@@ -17,8 +17,8 @@ const sites = [
   },
   {
     name: 'C&M Homes',
-    href: 'https://cmhomesllc.com/',
-    text: 'Website for a Hampton Roads, VA remodeling contractor, with a project gallery filtered by room.',
+    href: 'https://www.cmhomesllc.com/',
+    text: 'Website for a Hampton Roads, VA remodeling and building company, with a project gallery and free quote requests.',
     image: '/images/work/cm-homes.jpg',
   },
 ]
