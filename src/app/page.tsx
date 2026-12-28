@@ -2,6 +2,7 @@ import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import SmartBooking from '@/components/SmartBooking'
 import Footer from '@/components/Footer'
+import DataAgents from '@/components/DataAgents'
 import Offers from '@/components/Offers'
 import Proof from '@/components/Proof'
 import ForwardDeployed from '@/components/ForwardDeployed'
@@ -62,6 +63,7 @@ export default function Home() {
         <Header />
         <Hero />
         <Offers />
+        <DataAgents />
         <Proof />
         <ForwardDeployed />
         <SmartBooking />
