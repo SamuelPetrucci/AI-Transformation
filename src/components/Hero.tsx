@@ -7,6 +7,7 @@ import ScrollSlide from './ScrollSlide'
 import { TypeLine } from './TypeLine'
 import { POSITIONING } from '@/config/positioning'
 import { getSmsConsultHref } from '@/config/contact'
+import RileyDemo from './RileyDemo'
 import CalendlyButton from './CalendlyButton'
 
 export default function Hero() {
@@ -72,6 +73,9 @@ export default function Hero() {
           <a href={getSmsConsultHref()} className="btn-ghost">
             Send a text
           </a>
+        </motion.div>
+        <motion.div {...rise(0.44)} className="relative z-10 mt-5 max-w-xl">
+          <RileyDemo hero />
         </motion.div>
         </div>
         <motion.figure {...rise(0.3)} className="relative z-10">
