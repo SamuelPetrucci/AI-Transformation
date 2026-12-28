@@ -1,21 +1,28 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
+import Link from 'next/link'
 import BrandLogo from './BrandLogo'
 import CalendlyButton from './CalendlyButton'
 import { openCalendlyPopup } from '@/lib/calendly-popup'
+import { SUITE } from '@/config/suite'
+
+const productLinks = [
+  ...SUITE.map((p) => ({ name: p.name, href: `/products/${p.slug}` })),
+  { name: 'Services', href: '/products#services' },
+  { name: 'All products & services', href: '/products' },
+]
 
 /** Top bar: homepage story first, then secondary pages, then Book CTA. Logo = Home. */
 const navItems = [
   { id: 'work', name: 'Work', sectionId: 'work' as string | null, href: null as string | null },
   { id: 'construction', name: 'Construction', sectionId: 'construction' as string | null, href: null as string | null },
-  { id: 'products', name: 'Products', sectionId: 'products' as string | null, href: null as string | null },
+  { id: 'products', name: 'Products & Services', sectionId: null, href: '/products' },
   { id: 'demos', name: 'Concept Demos', sectionId: 'demos', href: null },
   { id: 'process', name: 'Process', sectionId: 'how-it-works', href: null },
   { id: 'pricing', name: 'Pricing', sectionId: 'pricing', href: null },
   { id: 'blog', name: 'Blog', sectionId: null, href: '/blog' },
-  { id: 'services', name: 'Services', sectionId: null, href: '/services' },
   {
     id: 'booking',
     name: 'Book Consultation',
@@ -35,12 +42,14 @@ export default function Header() {
   const isServicesPage = path === '/services'
   const isBlogPage = path === '/blog' || path.startsWith('/blog/')
 
+  const isProductPage = path === '/products' || path.startsWith('/products/')
+
   const scrollToSection = (
     sectionId: string | null,
     href: string | null,
     calendly?: boolean,
   ) => {
-    const onSubpage = isIndustriesPage || isServicesPage || isBlogPage
+    const onSubpage = isIndustriesPage || isServicesPage || isBlogPage || isProductPage
     if (calendly) {
       void openCalendlyPopup()
     } else if (href) {
@@ -60,22 +69,29 @@ export default function Header() {
   }
 
   useEffect(() => {
+    const onScrollChrome = () => setScrolled(window.scrollY > 24)
+    onScrollChrome()
+    window.addEventListener('scroll', onScrollChrome, { passive: true })
+    return () => window.removeEventListener('scroll', onScrollChrome)
+  }, [])
+
+  useEffect(() => {
     if (isIndustriesPage) {
       setActiveSection('industries')
       return
     }
     if (isServicesPage) {
-      setActiveSection('services')
+      setActiveSection('products')
       return
     }
     if (isBlogPage) {
       setActiveSection('blog')
       return
     }
-
-    const onScrollChrome = () => setScrolled(window.scrollY > 24)
-    onScrollChrome()
-    window.addEventListener('scroll', onScrollChrome, { passive: true })
+    if (isProductPage) {
+      setActiveSection('products')
+      return
+    }
 
     // Real homepage section IDs only (matches page.tsx order)
     const sectionIds = [
@@ -117,10 +133,9 @@ export default function Header() {
 
     elements.forEach((el) => observer.observe(el))
     return () => {
-      window.removeEventListener('scroll', onScrollChrome)
       observer.disconnect()
     }
-  }, [isIndustriesPage, isServicesPage, isBlogPage])
+  }, [isIndustriesPage, isServicesPage, isBlogPage, isProductPage])
 
   return (
     <header
@@ -150,7 +165,28 @@ export default function Header() {
           <nav className="hidden items-center whitespace-nowrap xl:flex">
             {navItems
               .filter((item) => item.id !== 'booking')
-              .map((item) => (
+              .map((item) => item.id === 'products' ? (
+                <div key={item.id} className="group relative">
+                  <Link
+                    href="/products"
+                    className={`flex items-center gap-1 rounded-full px-2.5 py-2 text-sm font-medium transition-all duration-300 ${
+                      activeSection === 'products' ? 'bg-signal/10 text-ink' : 'text-ink-soft hover:bg-white/50 hover:text-ink'
+                    }`}
+                  >
+                    Products &amp; Services
+                    <ChevronDown aria-hidden="true" size={14} />
+                  </Link>
+                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="w-56 rounded-2xl border border-[var(--line)] bg-white p-2 shadow-lg">
+                      {productLinks.map((link) => (
+                        <Link key={link.href} href={link.href} className="block rounded-xl px-3 py-2 text-sm text-ink-soft hover:bg-signal/10 hover:text-ink">
+                          {link.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
                 <button
                   key={item.id}
                   type="button"
@@ -180,8 +216,17 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="glass-panel mb-4 rounded-2xl p-2 xl:hidden">
-            {navItems.map((item) => (
+          <div className="glass-panel mb-4 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl p-2 xl:hidden">
+            {navItems.map((item) => item.id === 'products' ? (
+              <div key={item.id}>
+                <p className="px-4 pt-3 text-sm font-medium text-ink">Products &amp; Services</p>
+                {productLinks.map((link) => (
+                  <Link key={link.href} href={link.href} className="block rounded-xl py-2.5 pl-7 pr-4 text-sm text-ink-soft hover:bg-white/60 hover:text-ink">
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            ) : (
               <button
                 key={item.id}
                 type="button"
