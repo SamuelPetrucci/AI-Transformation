@@ -32,7 +32,7 @@ export default function Offers() {
           ))}
         </ul>
         <p className="mt-6 text-sm text-ink-soft">
-          Need something else, like custom software or training?{' '}
+          We also build websites that feed these systems, plus custom software and training.{' '}
           <Link href="/pricing" className="font-semibold text-signal">See all products and pricing</Link>
         </p>
       </div>

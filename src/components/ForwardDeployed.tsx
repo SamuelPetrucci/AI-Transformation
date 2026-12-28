@@ -7,8 +7,8 @@ const problems = [
   { problem: 'We need more customers', solution: 'Content shooting, a content engine and managed Google and social ads.', href: '/content' },
   { problem: 'Our information is scattered', solution: 'Data agents, lead search and dashboards in one place.', href: '/growth' },
   { problem: 'Jobs and crews are hard to run', solution: 'Design, cost planning, scheduling, timesheets and CRM for builders.', href: '/construction' },
-  { problem: 'Our software does not fit how we work', solution: 'Custom apps, websites and integrations that you own.', href: '/work' },
-  { problem: 'Our team needs help using it', solution: 'Training, maintenance and ongoing support.', href: '/pricing' },
+  { problem: 'Our website does not bring in work', solution: 'A website connected to your leads, booking, receptionist and ads.', href: '/work' },
+  { problem: 'Our software does not fit how we work', solution: 'Custom apps and integrations that you own.', href: '/pricing' },
 ]
 
 const steps = [
@@ -33,7 +33,7 @@ export default function ForwardDeployed() {
           </p>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {problems.map((item) => (
-              <li key={item.href}>
+              <li key={item.problem}>
                 <Link href={item.href} className="block h-full rounded-2xl border border-paper/25 p-5 transition-colors hover:bg-white/10">
                   <h3 className="font-display text-lg font-semibold">“{item.problem}”</h3>
                   <p className="mt-2 text-sm opacity-80">{item.solution}</p>
