@@ -6,8 +6,8 @@ import CalendlyButton from './CalendlyButton'
 import PlansShowcase from './PlansShowcase'
 
 const plans = [
-  { name: 'Builder', price: 99, detail: '1 studio user · 3 drawing sets, 2 walkthroughs, 18 stills' },
-  { name: 'Studio', price: 199, detail: 'Up to 3 users · 10 drawing sets, 5 walkthroughs, 60 stills' },
+  { name: 'Builder', price: 99, setup: 500, detail: '1 studio user · 3 drawing sets, 2 walkthroughs, 18 stills' },
+  { name: 'Studio', price: 199, setup: 750, detail: 'Up to 3 users · 10 drawing sets, 5 walkthroughs, 60 stills' },
 ]
 
 const planFeatures = [
@@ -55,11 +55,12 @@ export default function ConstructionSuite() {
                     ${plan.price}
                     <span className="text-sm font-normal text-ink-soft">/mo</span>
                   </p>
+                  <p className="mt-1 text-xs font-semibold text-ink">Plus ${plan.setup} one-time setup</p>
                   <p className="mt-1 text-xs text-ink-soft">{plan.detail}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-ink-soft">Plus $500 one-time setup. Concept drawings, not permit or construction documents.</p>
+            <p className="mt-3 text-xs text-ink-soft">Each additional user is $25/mo plus $100 one-time setup. Concept drawings, not permit or construction documents.</p>
           </article>
 
           <article className="band-ink flex flex-col rounded-3xl p-6 sm:p-8">
