@@ -365,7 +365,7 @@ a {
 }
 
 /* Desktop has a Book button in the top bar, so the floating one is for phones. */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .book-fab.book-fab {
     display: none;
   }

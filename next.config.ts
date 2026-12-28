@@ -66,7 +66,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/agents',
-        destination: '/growth#social-ads',
+        destination: '/content',
         permanent: false,
       },
       {

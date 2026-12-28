@@ -8,7 +8,7 @@ const moved: Record<string, string> = {
   voice: '/receptionist',
   construction: '/construction',
   'lead-data': '/growth#lead-data',
-  'social-ads': '/growth#social-ads',
+  'social-ads': '/content#social-ads',
   work: '/work',
   demos: '/work#demos',
   products: '/pricing',

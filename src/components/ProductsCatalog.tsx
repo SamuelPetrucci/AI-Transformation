@@ -31,7 +31,7 @@ export default function ProductsCatalog() {
   }
 
   const scrollToEngine = () => {
-    window.location.href = '/growth#social-ads'
+    window.location.href = '/content'
   }
 
   return (
