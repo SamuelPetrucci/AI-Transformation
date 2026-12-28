@@ -22,7 +22,7 @@ export const SUITE: SuiteProduct[] = [
       { title: 'Cost and budget', text: 'A cost breakdown and budget planner for the project.' },
       { title: 'Client share link', text: 'The client comments and approves from a link.' },
     ],
-    price: 'Founder special: from $99 a month, with $1,500 hands-on setup. Includes AIT Crew Hub.',
+    price: 'Founder special: from $99 a month, with $1,500 hands-on setup. Includes AIT Crew Hub, plus bug fixes and updates based on your needs.',
     image: { src: '/images/construction/app-budget.webp', alt: 'AIT Plans budget planner showing a sample project', width: 1800, height: 762 },
     link: { href: 'https://true-north-plans.vercel.app', label: 'Visit AIT Plans' },
   },
