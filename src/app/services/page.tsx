@@ -4,6 +4,7 @@ import ServicesHero from '@/components/ServicesHero'
 import ServiceCategories from '@/components/ServiceCategories'
 import ServiceProcess from '@/components/ServiceProcess'
 import ServiceCTA from '@/components/ServiceCTA'
+import Work from '@/components/Work'
 import BookCallButton from '@/components/BookCallButton'
 
 export const metadata: Metadata = {
@@ -107,6 +108,7 @@ export default function ServicesPage() {
         <Header />
         <ServicesHero />
         <ServiceCategories />
+        <Work sitesOnly />
         <ServiceProcess />
         <ServiceCTA />
       </main>

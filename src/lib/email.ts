@@ -5,9 +5,11 @@ interface EmailOptions {
   subject: string
   html: string
   from?: string
+  bcc?: string
+  replyTo?: string
 }
 
-export async function sendEmail({ to, subject, html, from }: EmailOptions) {
+export async function sendEmail({ to, subject, html, from, bcc, replyTo }: EmailOptions) {
   try {
     // Create transporter using SMTP
     const transporter = nodemailer.createTransport({
@@ -24,6 +26,8 @@ export async function sendEmail({ to, subject, html, from }: EmailOptions) {
     const info = await transporter.sendMail({
       from: from || process.env.SMTP_FROM || process.env.SMTP_USER,
       to,
+      bcc,
+      replyTo,
       subject,
       html,
     })

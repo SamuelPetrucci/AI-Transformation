@@ -14,6 +14,12 @@ const sites = [
     href: 'https://www.tormberglandscapes.com/',
     image: '/images/work/tormberg.jpg',
   },
+  {
+    name: 'C&M Homes',
+    text: 'Website for a Hampton Roads builder and remodeling contractor, with project gallery and consultation requests.',
+    href: 'https://cm-homes-site.vercel.app/',
+    image: '/images/work/cm-homes.jpg',
+  },
 ]
 
 const tools = [
@@ -37,16 +43,16 @@ const tools = [
   },
 ]
 
-export default function Work() {
+export default function Work({ sitesOnly = false }: { sitesOnly?: boolean }) {
   return (
     <section id="work" className="relative py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="overline mb-4">Portfolio</p>
         <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-          Recent work
+          {sitesOnly ? 'Websites we have built' : 'Recent work'}
         </h2>
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-2">
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {sites.map((site) => (
             <li key={site.name}>
               <a
@@ -61,7 +67,7 @@ export default function Work() {
                   alt={`Homepage of the ${site.name} website`}
                   width={1280}
                   height={800}
-                  sizes="(min-width: 768px) 560px, 100vw"
+                  sizes="(min-width: 1024px) 370px, (min-width: 768px) 560px, 100vw"
                   className="h-auto w-full border-b border-[var(--line)]"
                 />
                 <div className="p-6">
@@ -76,37 +82,41 @@ export default function Work() {
           ))}
         </ul>
 
-        <h3 className="font-display mt-16 text-2xl font-semibold text-ink">CRM and dashboard tools</h3>
-        <p className="mt-2 text-sm text-ink-soft">
-          Screenshots of working software, filled with sample data. No real customer information is shown.
-        </p>
-        <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <li key={tool.name} className="glass-panel overflow-hidden rounded-3xl">
-              <a
-                href={tool.image}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View the ${tool.name} screenshot full size (opens in a new tab)`}
-                className="block border-b border-[var(--line)]"
-              >
-                <Image
-                  src={tool.image}
-                  alt={`${tool.name}, shown with sample data`}
-                  width={1280}
-                  height={800}
-                  sizes="(min-width: 1024px) 370px, (min-width: 768px) 560px, 100vw"
-                  className="h-auto w-full"
-                />
-              </a>
-              <div className="p-5">
-                <h4 className="font-display text-lg font-semibold text-ink">{tool.name}</h4>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-signal">{tool.client}</p>
-                <p className="mt-2 text-sm text-ink-soft">{tool.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {!sitesOnly && (
+          <>
+            <h3 className="font-display mt-16 text-2xl font-semibold text-ink">CRM and dashboard tools</h3>
+            <p className="mt-2 text-sm text-ink-soft">
+              Screenshots of working software, filled with sample data. No real customer information is shown.
+            </p>
+            <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {tools.map((tool) => (
+                <li key={tool.name} className="glass-panel overflow-hidden rounded-3xl">
+                  <a
+                    href={tool.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View the ${tool.name} screenshot full size (opens in a new tab)`}
+                    className="block border-b border-[var(--line)]"
+                  >
+                    <Image
+                      src={tool.image}
+                      alt={`${tool.name}, shown with sample data`}
+                      width={1280}
+                      height={800}
+                      sizes="(min-width: 1024px) 370px, (min-width: 768px) 560px, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </a>
+                  <div className="p-5">
+                    <h4 className="font-display text-lg font-semibold text-ink">{tool.name}</h4>
+                    <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-signal">{tool.client}</p>
+                    <p className="mt-2 text-sm text-ink-soft">{tool.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     </section>
   )
