@@ -60,7 +60,7 @@ export default function ConstructionSuite() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-ink-soft">Each additional user is $25/mo plus $100 one-time setup. Concept drawings, not permit or construction documents.</p>
+            <p className="mt-3 text-xs text-ink-soft">Each additional user is $25/mo plus $100 one-time setup. When your included drawing sets, walkthroughs or stills run out, you can buy more with credits. Concept drawings, not permit or construction documents.</p>
           </article>
 
           <article className="band-ink flex flex-col rounded-3xl p-6 sm:p-8">
