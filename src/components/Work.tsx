@@ -17,7 +17,7 @@ const sites = [
   {
     name: 'C&M Homes',
     text: 'Website for a Hampton Roads builder and remodeling contractor, with project gallery and consultation requests.',
-    href: 'https://cm-homes-site.vercel.app/',
+    href: 'https://www.cmhomesllc.com/',
     image: '/images/work/cm-homes.jpg',
   },
 ]
