@@ -10,6 +10,7 @@ import CalendlyButton from './CalendlyButton'
 const navItems = [
   { href: '/receptionist', name: 'Receptionist' },
   { href: '/content', name: 'Content & Ads' },
+  { href: '/drone', name: 'Drone' },
   { href: '/growth', name: 'Leads & Data' },
   { href: '/construction', name: 'Construction' },
   { href: '/products', name: 'Products' },
