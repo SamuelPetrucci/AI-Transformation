@@ -11,6 +11,7 @@ import CalendlyButton from './CalendlyButton'
 const exploreLinks = [
   { label: 'AI receptionist', href: '/receptionist' },
   { label: 'Content and ads', href: '/content' },
+  { label: 'Drone & property', href: '/drone' },
   { label: 'Leads and data', href: '/growth' },
   { label: 'Construction', href: '/construction' },
   { label: 'Work', href: '/work' },
