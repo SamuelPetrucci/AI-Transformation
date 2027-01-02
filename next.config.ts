@@ -65,6 +65,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/drone',
+        destination: '/content/drone',
+        permanent: true,
+      },
+      {
         source: '/agents',
         destination: '/content',
         permanent: false,
