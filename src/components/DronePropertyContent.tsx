@@ -14,6 +14,7 @@ import {
 import CalendlyButton from './CalendlyButton'
 import DroneMediaFrame from './DroneMediaFrame'
 import { DRONE_MEDIA } from '@/config/drone-media'
+import { DRONE_PRICING } from '@/config/drone-pricing'
 
 const offerings = [
   {
@@ -69,8 +70,8 @@ export default function DronePropertyContent() {
                   Talk about a shoot
                   <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                 </CalendlyButton>
-                <a href="#drone-pair" className="btn-ghost">
-                  How it pairs with your site
+                <a href="#drone-pricing" className="btn-ghost">
+                  See packages
                 </a>
               </div>
               <ul className="mt-8 flex flex-wrap gap-2">
@@ -189,6 +190,57 @@ export default function DronePropertyContent() {
               </ol>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="drone-pricing" className="relative py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="overline mb-4">Packages</p>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Clear packages for listings and job sites.
+            </h2>
+            <p className="mt-3 text-ink-soft">
+              Pick a one-time shoot or a monthly plan. Book the same way you book everything else here.
+            </p>
+            <p className="mt-4 inline-flex items-center rounded-full border border-[var(--line)] bg-white/60 px-3.5 py-1.5 text-xs font-medium text-ink-soft">
+              FAA Part 107 certification coming soon
+            </p>
+          </div>
+
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {DRONE_PRICING.map((pkg, index) => (
+              <motion.li
+                key={pkg.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className={`glass-panel flex h-full flex-col rounded-3xl p-6 ${
+                  pkg.recommended ? 'border-signal/40 ring-1 ring-signal/25' : ''
+                }`}
+              >
+                {pkg.recommended ? (
+                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
+                    Popular for builders
+                  </p>
+                ) : (
+                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft/70">
+                    {pkg.cadence === 'monthly' ? 'Monthly' : 'One-time'}
+                  </p>
+                )}
+                <h3 className="font-display text-xl font-semibold text-ink">{pkg.name}</h3>
+                <p className="font-display mt-3 text-3xl font-semibold tracking-tight text-ink">
+                  {pkg.price}
+                </p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{pkg.description}</p>
+                <CalendlyButton className="btn-primary mt-6 w-full justify-center !px-4 !py-2.5 text-sm">
+                  {pkg.cta}
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </CalendlyButton>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </section>
 
