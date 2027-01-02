@@ -1,4 +1,6 @@
-import { ArrowUpRight, Clapperboard, Megaphone, Workflow } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight, ArrowUpRight, Clapperboard, Megaphone, Workflow } from 'lucide-react'
 import CalendlyButton from './CalendlyButton'
 
 const services = [
@@ -28,6 +30,16 @@ export default function ContentServices() {
             </li>
           ))}
         </ul>
+        <Link href="/content/drone" className="glass-panel mt-6 grid overflow-hidden rounded-3xl md:grid-cols-[1fr_1.4fr]">
+          <Image src="/images/drone/home.jpg" alt="" width={1280} height={720} sizes="(min-width: 768px) 420px, 100vw" className="aspect-[16/9] h-full w-full object-cover" />
+          <div className="flex flex-col justify-center p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold text-ink">Drone &amp; property</h2>
+            <p className="mt-2 text-sm text-ink-soft">Aerial photos, flyover video and visual roof inspections for homes, job sites and listings.</p>
+            <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-signal">
+              See drone services <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </span>
+          </div>
+        </Link>
         <div className="mt-8 flex flex-wrap items-center gap-2">
           <p className="mr-2 text-sm font-semibold text-ink">Where we run ads:</p>
           <ul className="flex flex-wrap gap-2">

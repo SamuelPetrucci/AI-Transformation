@@ -11,7 +11,7 @@ import CalendlyButton from './CalendlyButton'
 const exploreLinks = [
   { label: 'AI receptionist', href: '/receptionist' },
   { label: 'Content and ads', href: '/content' },
-  { label: 'Drone & property', href: '/drone' },
+  { label: 'Drone & property', href: '/content/drone', nested: true },
   { label: 'Leads and data', href: '/growth' },
   { label: 'Construction', href: '/construction' },
   { label: 'Work', href: '/work' },
@@ -68,7 +68,7 @@ export default function Footer() {
             <h3 className="font-display mb-6 text-lg font-medium text-ink">Explore</h3>
             <ul className="space-y-3 text-ink-soft">
               {exploreLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.label} className={'nested' in link ? 'pl-4' : undefined}>
                   <a href={link.href} className="transition hover:text-ink">
                     {link.label}
                   </a>

@@ -3,14 +3,15 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import BrandLogo from './BrandLogo'
 import CalendlyButton from './CalendlyButton'
 
-const navItems = [
+type NavItem = { href: string; name: string; children?: { href: string; name: string }[] }
+
+const navItems: NavItem[] = [
   { href: '/receptionist', name: 'Receptionist' },
-  { href: '/content', name: 'Content & Ads' },
-  { href: '/drone', name: 'Drone' },
+  { href: '/content', name: 'Content & Ads', children: [{ href: '/content/drone', name: 'Drone & property' }] },
   { href: '/growth', name: 'Leads & Data' },
   { href: '/construction', name: 'Construction' },
   { href: '/products', name: 'Products' },
@@ -54,9 +55,23 @@ export default function Header() {
 
           <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className={linkClass(isActive(item.href))}>
-                {item.name}
-              </Link>
+              <div key={item.href} className="group relative">
+                <Link href={item.href} aria-current={pathname === item.href ? 'page' : undefined} className={`inline-flex items-center gap-1 ${linkClass(isActive(item.href))}`}>
+                  {item.name}
+                  {item.children ? <ChevronDown aria-hidden="true" size={14} /> : null}
+                </Link>
+                {item.children ? (
+                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="min-w-48 rounded-2xl border border-[var(--line)] bg-paper p-2 shadow-lg">
+                      {item.children.map((child) => (
+                        <Link key={child.href} href={child.href} aria-current={pathname === child.href ? 'page' : undefined} className={`block ${linkClass(pathname === child.href)}`}>
+                          {child.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
             ))}
             <CalendlyButton className="btn-primary ml-2 whitespace-nowrap !px-4 !py-2 text-sm">Book a call</CalendlyButton>
           </nav>
@@ -74,13 +89,13 @@ export default function Header() {
 
         {isMenuOpen && (
           <div className="glass-panel mb-4 rounded-2xl p-2 xl:hidden">
-            {navItems.map((item) => (
+            {navItems.flatMap((item) => [{ ...item, nested: false }, ...(item.children ?? []).map((child) => ({ ...child, nested: true }))]).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`block ${linkClass(isActive(item.href))} !py-3`}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className={`block ${linkClass(pathname === item.href)} !py-3 ${item.nested ? 'ml-5' : ''}`}
               >
                 {item.name}
               </Link>

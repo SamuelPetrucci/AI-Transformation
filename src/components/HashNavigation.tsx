@@ -9,7 +9,7 @@ const moved: Record<string, string> = {
   construction: '/construction',
   'lead-data': '/growth#lead-data',
   'social-ads': '/content#social-ads',
-  drone: '/drone',
+  drone: '/content/drone',
   work: '/work',
   demos: '/work#demos',
   products: '/products',

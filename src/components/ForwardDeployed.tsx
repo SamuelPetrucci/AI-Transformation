@@ -5,7 +5,7 @@ import CalendlyButton from './CalendlyButton'
 const problems = [
   { problem: 'We miss calls and lose jobs', solution: 'An AI receptionist that answers, books and logs every lead.', href: '/receptionist' },
   { problem: 'We need more customers', solution: 'Content shooting, a content engine and managed Google and social ads.', href: '/content' },
-  { problem: 'Our projects look better in person than online', solution: 'Aerial photos, progress shoots, and walkthrough video for homes and job sites.', href: '/drone' },
+  { problem: 'Our projects look better in person than online', solution: 'Aerial photos, progress shoots, and walkthrough video for homes and job sites.', href: '/content/drone' },
   { problem: 'Our information is scattered', solution: 'Data agents, lead search and dashboards in one place.', href: '/growth' },
   { problem: 'Jobs and crews are hard to run', solution: 'Design, cost planning, scheduling, timesheets and CRM for builders.', href: '/construction' },
   { problem: 'Our website does not bring in work', solution: 'A website connected to your leads, booking, receptionist and ads.', href: '/work' },

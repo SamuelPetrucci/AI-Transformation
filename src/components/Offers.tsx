@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react'
 const offers = [
   { title: 'AI receptionist', text: 'Answers your calls, books appointments and logs every lead.', href: '/receptionist', link: 'Meet the receptionist', image: '/images/work/receptionist.jpg' },
   { title: 'Content and ads', text: 'We shoot your content, post it and manage your Google and social ads.', href: '/content', link: 'See content and ads', image: '/images/work/content-desk.jpg' },
-  { title: 'Drone & property', text: 'Aerial photos and video of homes, job sites, and walkthroughs for builders and realtors.', href: '/drone', link: 'See drone content', image: '/images/drone/hero-placeholder.svg' },
+  { title: 'Drone & property', text: 'Aerial photos, video and roof inspections for homes, job sites and listings.', href: '/content/drone', link: 'See drone content', image: '/images/drone/home.jpg' },
   { title: 'Construction', text: 'Show clients the design and cost, then run your crews and jobs.', href: '/construction', link: 'See the builder tools', image: '/images/construction/garage-framing.webp' },
   { title: 'Leads and data', text: 'Find leads, gather your data and plan your sales days.', href: '/growth', link: 'See how we find leads', image: '/images/work/sales-map.jpg' },
 ]
